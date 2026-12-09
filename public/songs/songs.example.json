@@ -1,0 +1,5 @@
+[
+  { "id": "s1", "title": "Midnight Neon", "artist": "The Placeholders", "file": "/songs/midnight-neon.mp3", "isOurSong": false },
+  { "id": "s2", "title": "Our Song", "artist": "Velvet Static", "file": "/songs/our-song.mp3", "isOurSong": true },
+  { "id": "s3", "title": "Lo-fi Regret", "artist": "Cassette Ghost", "file": "/songs/lofi-regret.mp3", "isOurSong": false }
+]

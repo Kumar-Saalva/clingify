@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en" data-mood="HONEYMOON">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Clingify — Music that never lets you go</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💖</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Inter:wght@400;500;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <!-- Heart-shaped clip path for the webcam bubble -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <clipPath id="heart-clip" clipPathUnits="objectBoundingBox">
+        <path d="M0.5,0.95 C0.2,0.74 0,0.54 0,0.3 C0,0.13 0.13,0.02 0.28,0.02 C0.38,0.02 0.46,0.07 0.5,0.15 C0.54,0.07 0.62,0.02 0.72,0.02 C0.87,0.02 1,0.13 1,0.3 C1,0.54 0.8,0.74 0.5,0.95 Z" />
+      </clipPath>
+    </defs>
+  </svg>
+
+  <div id="app-window" class="app-window">
+    <!-- Custom title bar: these are the buttons the ex controls -->
+    <header class="titlebar">
+      <div class="brand"><span class="logo">💖</span><span class="brand-name">Clingify</span><span class="tagline">Music that never lets you go</span></div>
+      <div class="titlebar-mid" id="titlebar-status"></div>
+      <div class="window-btns" id="window-btns">
+        <button class="win-btn" id="btn-min" title="Minimize">—</button>
+        <button class="win-btn" id="btn-max" title="Maximize">▢</button>
+        <button class="win-btn close-x" id="btn-close" title="Close"><span class="x-label">✕</span></button>
+      </div>
+    </header>
+
+    <div class="app-body">
+      <aside class="sidebar">
+        <div class="side-title">Your Library</div>
+        <ul id="playlists" class="playlists"></ul>
+        <button id="exhibition-link" class="exhibition-link" data-hover>🖼 The Exhibition <span id="exhibition-count" class="count">0</span></button>
+        <div class="side-title">Queue</div>
+        <div id="queue-label" class="queue-label">Up next</div>
+        <ul id="queue" class="queue"></ul>
+      </aside>
+
+      <main class="center">
+        <div class="art-wrap" id="art-wrap">
+          <div class="album-art" id="album-art" data-hover>
+            <div class="art-heart">❤</div>
+            <div class="art-shine"></div>
+          </div>
+        </div>
+        <div class="song-meta">
+          <div class="song-title" id="song-title">—</div>
+          <div class="song-artist" id="song-artist">—</div>
+        </div>
+        <div class="progress-row">
+          <span id="time-cur">0:00</span>
+          <div class="progress" id="progress"><div class="progress-fill" id="progress-fill"></div></div>
+          <span id="time-dur">0:00</span>
+        </div>
+      </main>
+
+      <aside class="right">
+        <div class="relationship">
+          <div class="rel-row"><span>Relationship health</span><b id="health-val">80</b></div>
+          <div class="meter"><div class="meter-fill" id="health-fill"></div></div>
+          <div class="rel-row small">
+            <span>👀 Eye-contact streak <b id="streak">0s</b></span>
+            <span>💗 <b id="affection">0</b> pts</span>
+            <span class="mood-chip" id="mood-chip">HONEYMOON</span>
+          </div>
+        </div>
+        <section id="chat" class="chat"></section>
+      </aside>
+    </div>
+
+    <footer class="controls">
+      <div class="ctrl-left">
+        <button class="ctrl" id="btn-shuffle" title="Shuffle">🔀</button>
+        <button class="ctrl" id="btn-prev" title="Previous">⏮</button>
+        <button class="ctrl play" id="btn-play" title="Play / Pause">▶</button>
+        <button class="ctrl" id="btn-next" title="Skip">⏭</button>
+        <button class="ctrl" id="btn-lyrics" title="Lyrics (Y)">🎤</button>
+      </div>
+      <div class="volume-area" id="volume-area"></div>
+      <div class="ctrl-right">
+        <button class="ctrl" id="btn-voice" title="Her voice on/off">🔊</button>
+        <button class="ctrl" id="btn-chat-expand" title="Big chat (M)">💬</button>
+        <button class="ctrl help-btn" id="btn-help" title="Hotkeys">?</button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Webcam bubble -->
+  <div id="cam-bubble" class="cam-bubble">
+    <div class="cam-heart">
+      <video id="cam-video" playsinline muted></video>
+      <div class="cam-scan" id="cam-scan"></div>
+    </div>
+    <div class="cam-label" id="cam-label">Looking at me 💖</div>
+  </div>
+
+  <div id="dim-layer" class="dim-layer"></div>
+  <div id="pin-root" class="pin-root"></div>
+  <div id="notif-root" class="notif-root"></div>
+  <div id="toast-root" class="toast-root"></div>
+  <div id="overlay-root" class="overlay-root"></div>
+  <div id="debug-panel" class="debug-panel hidden"></div>
+  <canvas id="cursor-canvas" class="cursor-canvas"></canvas>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

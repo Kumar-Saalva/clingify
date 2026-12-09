@@ -1,0 +1,31 @@
+# Render blueprint: one free web service that builds the frontend and runs
+# the Express server (which serves both the site and /api).
+services:
+  - type: web
+    name: clingify
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: npm install --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: LLM_BASE_URL
+        value: https://api.groq.com/openai/v1
+      - key: LLM_MODEL
+        value: openai/gpt-oss-120b
+      - key: LLM_API_KEY
+        sync: false # Render asks for your Groq key when you deploy; it's never stored in the repo
+      - key: TTS_PROVIDER
+        value: groq
+      - key: GROQ_TTS_MODEL
+        value: canopylabs/orpheus-v1-english
+      - key: GROQ_TTS_VOICE
+        value: autumn
+      - key: LLM_LIMIT_PER_10MIN
+        value: "60"
+      - key: TTS_LIMIT_PER_HOUR
+        value: "25"

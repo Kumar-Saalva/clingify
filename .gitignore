@@ -1,0 +1,9 @@
+node_modules
+dist
+.env
+public/songs/*.mp3
+public/models
+public/mediapipe
+server/cache/*
+!server/cache/.gitkeep
+clingify-server.log

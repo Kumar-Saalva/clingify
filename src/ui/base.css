@@ -1,0 +1,324 @@
+/* ============================================================
+   Clingify — base layout, theme tokens, mood tints, projector
+   ============================================================ */
+:root {
+  --pink: #ff2d75;
+  --crimson: #dc143c;
+  --purple: #2a0a3d;
+  --purple-2: #3d0f57;
+  --ink: #fff3f8;
+  --muted: #c9a7c9;
+  --accent: #ff4f9a;
+  --accent-2: #ff8cc6;
+  --bg-1: #14051f;
+  --bg-2: #2a0a3d;
+  --panel: rgba(255, 255, 255, 0.05);
+  --panel-2: rgba(255, 255, 255, 0.09);
+  --line: rgba(255, 140, 198, 0.22);
+  --radius: 16px;
+  --font: 'Inter', system-ui, 'Segoe UI', sans-serif;
+  --display: 'Fredoka', 'Segoe UI Rounded', 'Inter', sans-serif;
+  color-scheme: dark;
+}
+
+/* Mood drives the accent colour of the whole app. */
+html[data-mood='SUSPICIOUS'] { --accent: #b56bff; --accent-2: #ffb03b; --bg-1: #12071f; --bg-2: #241047; }
+html[data-mood='CLINGY'] { --accent: #ff3b5c; --accent-2: #ff7aa8; --bg-1: #1d0515; --bg-2: #3a0a2a; }
+html[data-mood='UNHINGED'] { --accent: #ff1a1a; --accent-2: #ff6a00; --bg-1: #1f0205; --bg-2: #47040e; }
+html[data-mood='LOVE_BOMBING'] { --accent: #ff6fd8; --accent-2: #ffd1f0; --bg-1: #260733; --bg-2: #4a0f5c; }
+
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; }
+body {
+  background: radial-gradient(1200px 800px at 70% -10%, var(--bg-2), var(--bg-1) 70%);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 1rem;
+  transition: background 0.8s;
+  user-select: none;
+}
+html[data-mood='UNHINGED'] body { animation: unhinged-pulse 2.4s infinite; }
+@keyframes unhinged-pulse { 50% { box-shadow: inset 0 0 120px rgba(255, 0, 0, 0.35); } }
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+button:disabled { opacity: 0.45; cursor: default; }
+input, textarea { font: inherit; color: inherit; }
+
+/* Clingy Cursor: hide the real cursor everywhere. */
+html.clingy-cursor, html.clingy-cursor * { cursor: none !important; }
+.cursor-canvas { position: fixed; inset: 0; pointer-events: none; z-index: 10000; display: none; }
+
+/* ------------------------------------------------------------ app window */
+.app-window {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  grid-template-rows: 3rem 1fr 6.4rem;
+}
+
+.titlebar {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0 0 0 1rem;
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.2));
+  border-bottom: 1px solid var(--line);
+}
+.brand { display: flex; align-items: baseline; gap: 0.6rem; }
+.logo { font-size: 1.4rem; }
+.brand-name { font-family: var(--display); font-weight: 700; font-size: 1.45rem; color: var(--accent); letter-spacing: 0.02em; }
+.tagline { color: var(--muted); font-size: 0.85rem; }
+.titlebar-mid { flex: 1; text-align: center; font-family: var(--display); color: var(--accent-2); font-size: 1rem; }
+.window-btns { display: flex; height: 100%; }
+.win-btn {
+  width: 3.2rem;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  font-size: 1rem;
+  color: var(--ink);
+  transition: background 0.15s;
+}
+.win-btn:hover, .win-btn.fake-hover { background: rgba(255, 255, 255, 0.12); }
+#btn-close:hover, #btn-close.fake-hover, .fake-x:hover, .fake-x.fake-hover { background: var(--crimson); }
+
+.app-body {
+  display: grid;
+  grid-template-columns: 15rem 1fr 24rem;
+  min-height: 0;
+}
+
+/* ------------------------------------------------------------ sidebar */
+.sidebar {
+  padding: 1rem;
+  border-right: 1px solid var(--line);
+  background: rgba(0, 0, 0, 0.2);
+  overflow: hidden;
+}
+.side-title { text-transform: uppercase; letter-spacing: 0.12em; font-size: 0.72rem; color: var(--muted); margin: 0.6rem 0 0.5rem; }
+.playlists, .queue { list-style: none; margin: 0; padding: 0; }
+.playlists li {
+  padding: 0.55rem 0.6rem;
+  border-radius: 10px;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.playlists li:first-child { background: var(--panel-2); color: var(--accent-2); }
+.playlists li.renamed { animation: renamed 2s; }
+@keyframes renamed { 0%, 30% { background: var(--accent); color: #fff; } }
+.exhibition-link {
+  width: 100%;
+  margin-top: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.55rem 0.6rem;
+  border-radius: 10px;
+  border: 1px dashed var(--accent);
+  font-weight: 600;
+  text-align: left;
+}
+.exhibition-link:hover, .exhibition-link.fake-hover { background: var(--panel-2); }
+.exhibition-link .count { background: var(--accent); color: #fff; border-radius: 99px; padding: 0 0.5rem; font-size: 0.8rem; }
+.exhibition-link.bump .count { animation: heartbeat 0.6s 2; }
+.queue-label { font-size: 0.85rem; color: var(--accent-2); margin-bottom: 0.4rem; }
+.queue-label.flash-text { animation: renamed 2s; border-radius: 6px; }
+.queue li { display: flex; flex-direction: column; padding: 0.4rem 0.2rem; font-size: 0.85rem; border-bottom: 1px dashed var(--line); }
+.queue li span { color: var(--muted); font-size: 0.75rem; }
+
+/* ------------------------------------------------------------ center */
+.center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.2rem;
+  padding: 1rem 2rem;
+  min-width: 0;
+}
+.art-wrap { position: relative; }
+.album-art {
+  --song-hue: 330;
+  position: relative;
+  z-index: 2;
+  width: min(44vh, 28vw);
+  aspect-ratio: 1;
+  border-radius: 24px;
+  background:
+    radial-gradient(circle at 30% 25%, hsla(calc(var(--song-hue) + 40), 90%, 70%, 0.9), transparent 55%),
+    conic-gradient(from 210deg, hsl(var(--song-hue), 85%, 45%), var(--accent), hsl(calc(var(--song-hue) + 60), 80%, 30%), var(--purple-2), hsl(var(--song-hue), 85%, 45%));
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55), 0 0 60px color-mix(in srgb, var(--accent) 45%, transparent);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  transition: transform 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.3), box-shadow 0.6s;
+}
+.album-art.our-song::after { content: '💞 our song'; position: absolute; bottom: 0.8rem; left: 0.8rem; font-family: var(--display); background: rgba(0, 0, 0, 0.45); padding: 0.2rem 0.7rem; border-radius: 99px; font-size: 0.9rem; }
+.art-heart { font-size: calc(min(44vh, 28vw) * 0.42); color: rgba(255, 255, 255, 0.92); text-shadow: 0 10px 40px rgba(0, 0, 0, 0.35); line-height: 1; }
+.album-art.spinning .art-heart { animation: heartbeat 0.9s infinite; }
+.art-shine { position: absolute; inset: 0; background: linear-gradient(120deg, transparent 30%, rgba(255, 255, 255, 0.25) 45%, transparent 60%); animation: shine 5s infinite; }
+@keyframes shine { 0% { transform: translateX(-100%); } 60%, 100% { transform: translateX(100%); } }
+@keyframes heartbeat { 0%, 100% { transform: scale(1); } 15% { transform: scale(1.12); } 30% { transform: scale(0.98); } 45% { transform: scale(1.07); } }
+.album-art.wobble, [data-close-stage='hide'] .album-art:hover, [data-close-stage='hide'] .album-art.fake-hover { animation: wobble 0.6s; }
+@keyframes wobble { 20% { transform: rotate(-6deg); } 40% { transform: rotate(5deg); } 60% { transform: rotate(-3deg); } 80% { transform: rotate(2deg); } }
+.album-art.slid { transform: translateX(-38%) rotate(-10deg); }
+
+.song-meta { text-align: center; max-width: 90%; }
+.song-title { font-family: var(--display); font-size: 2.2rem; font-weight: 700; line-height: 1.1; }
+.song-artist { color: var(--accent-2); font-size: 1.15rem; margin-top: 0.3rem; }
+.progress-row { display: flex; align-items: center; gap: 0.8rem; width: min(640px, 90%); color: var(--muted); font-variant-numeric: tabular-nums; font-size: 0.9rem; }
+.progress { flex: 1; height: 8px; background: var(--panel-2); border-radius: 99px; overflow: hidden; }
+.progress-fill { height: 100%; width: 0; background: linear-gradient(90deg, var(--accent), var(--accent-2)); border-radius: 99px; }
+
+/* ------------------------------------------------------------ right panel */
+.right {
+  display: flex;
+  flex-direction: column;
+  border-left: 1px solid var(--line);
+  background: rgba(0, 0, 0, 0.22);
+  min-height: 0;
+}
+.relationship { padding: 0.9rem 1rem 0.7rem; border-bottom: 1px solid var(--line); }
+.rel-row { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; font-size: 0.9rem; }
+.rel-row b { color: var(--accent-2); }
+.rel-row.small { font-size: 0.8rem; color: var(--muted); margin-top: 0.5rem; flex-wrap: wrap; }
+.meter { height: 10px; background: var(--panel-2); border-radius: 99px; margin-top: 0.4rem; overflow: hidden; }
+.meter-fill { height: 100%; width: 80%; background: linear-gradient(90deg, var(--crimson), var(--accent), #ffd1e8); transition: width 0.5s; }
+.mood-chip { background: var(--accent); color: #fff; font-weight: 700; padding: 0.15rem 0.6rem; border-radius: 99px; font-size: 0.72rem; letter-spacing: 0.05em; }
+
+/* ------------------------------------------------------------ controls */
+.controls {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 0 1.2rem;
+  background: rgba(0, 0, 0, 0.45);
+  border-top: 1px solid var(--line);
+}
+.ctrl-left, .ctrl-right { display: flex; align-items: center; gap: 0.4rem; }
+.ctrl {
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  font-size: 1.25rem;
+  display: grid;
+  place-items: center;
+  transition: background 0.15s, transform 0.15s;
+}
+.ctrl:hover, .ctrl.fake-hover { background: var(--panel-2); transform: scale(1.08); }
+.ctrl.play { width: 3.8rem; height: 3.8rem; background: var(--accent); font-size: 1.5rem; box-shadow: 0 0 25px color-mix(in srgb, var(--accent) 60%, transparent); }
+.ctrl.spin { animation: spin 0.4s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.help-btn { display: none; font-weight: 700; }
+body.debug .help-btn { display: grid; }
+
+/* ------------------------------------------------------------ webcam bubble */
+.cam-bubble {
+  position: fixed;
+  right: 25.5rem;
+  bottom: 7.4rem;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+  pointer-events: none;
+}
+.cam-heart {
+  position: relative;
+  width: 10rem;
+  height: 9.2rem;
+  clip-path: url(#heart-clip);
+  background: linear-gradient(135deg, var(--purple-2), var(--accent));
+  filter: drop-shadow(0 0 12px var(--accent));
+}
+.cam-heart video { width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1); display: block; }
+body:not(.has-camera) .cam-heart::after { content: '🙈'; position: absolute; inset: 0; display: grid; place-items: center; font-size: 3rem; }
+.cam-label {
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 0.95rem;
+  background: rgba(0, 0, 0, 0.6);
+  padding: 0.2rem 0.8rem;
+  border-radius: 99px;
+  border: 1px solid var(--accent);
+}
+.cam-bubble.away .cam-heart { background: var(--crimson); animation: cam-shake 0.35s infinite; }
+.cam-bubble.away .cam-label { background: var(--crimson); color: #fff; }
+@keyframes cam-shake { 25% { transform: translateX(-3px) rotate(-2deg); } 75% { transform: translateX(3px) rotate(2deg); } }
+.cam-scan { position: absolute; inset: 0; display: none; }
+.cam-bubble.scanning .cam-scan { display: block; background: linear-gradient(transparent 45%, rgba(0, 255, 200, 0.75) 50%, transparent 55%); background-size: 100% 200%; animation: scan 0.9s linear infinite; }
+@keyframes scan { from { background-position: 0 100%; } to { background-position: 0 -100%; } }
+.scan-readout { font-family: ui-monospace, Consolas, monospace; font-size: 0.8rem; color: #7dffd9; background: rgba(0, 0, 0, 0.8); padding: 0.2rem 0.6rem; border-radius: 6px; }
+
+/* ------------------------------------------------------------ layers */
+.dim-layer { position: fixed; inset: 0; background: #000; opacity: 0; pointer-events: none; z-index: 90; transition: opacity 1.2s; }
+.pin-root, .toast-root, .notif-root { position: fixed; pointer-events: none; }
+.pin-root { inset: 0; z-index: 60; }
+.overlay-root { position: fixed; inset: 0; z-index: 200; pointer-events: none; }
+.overlay-root > * { pointer-events: auto; }
+.overlay-root > .big-overlay, .overlay-root > .invert-banner, .overlay-root > .attempt-counter { pointer-events: none; }
+.toast-root { left: 50%; top: 4rem; transform: translateX(-50%); z-index: 400; display: flex; flex-direction: column; align-items: center; gap: 0.5rem; }
+.notif-root { right: 1rem; top: 3.6rem; z-index: 300; display: flex; flex-direction: column; gap: 0.6rem; width: 22rem; }
+
+/* ------------------------------------------------------------ effects */
+body.shake-sm .app-window { animation: shake 0.35s; }
+body.shake-md .app-window { animation: shake 0.5s; }
+body.shake-lg .app-window, body.shake-lg .overlay-root { animation: shake-lg 0.6s; }
+@keyframes shake { 20% { transform: translate(-6px, 2px); } 40% { transform: translate(6px, -2px); } 60% { transform: translate(-4px, 1px); } 80% { transform: translate(4px, -1px); } }
+@keyframes shake-lg { 10% { transform: translate(-16px, 6px) rotate(-1deg); } 30% { transform: translate(14px, -8px) rotate(1deg); } 50% { transform: translate(-12px, 4px); } 70% { transform: translate(10px, -4px); } 90% { transform: translate(-6px, 2px); } }
+.flash { position: fixed; inset: 0; z-index: 450; pointer-events: none; animation: flash 0.7s forwards; }
+@keyframes flash { to { opacity: 0; } }
+.float-heart { position: fixed; bottom: -4rem; z-index: 320; pointer-events: none; animation: float-up 3.6s ease-in forwards; }
+@keyframes float-up { to { transform: translateY(-115vh) rotate(25deg); opacity: 0.2; } }
+.burst-heart { position: fixed; z-index: 330; pointer-events: none; font-size: 1.6rem; animation: burst 1s ease-out forwards; }
+@keyframes burst { to { transform: translate(var(--dx), var(--dy)) scale(0.4); opacity: 0; } }
+
+/* ------------------------------------------------------------ debug panel */
+.debug-panel {
+  position: fixed;
+  left: 0.6rem;
+  top: 3.4rem;
+  bottom: 7rem;
+  width: 34rem;
+  z-index: 500;
+  background: rgba(8, 2, 14, 0.92);
+  border: 1px solid var(--accent);
+  border-radius: 12px;
+  padding: 0.8rem;
+  overflow: auto;
+  font-size: 0.75rem;
+}
+.debug-panel.hidden { display: none; }
+.debug-title { font-weight: 700; color: var(--accent); margin-bottom: 0.4rem; }
+.debug-title span { color: var(--muted); font-weight: 400; }
+.debug-read { white-space: pre-wrap; font-family: ui-monospace, Consolas, monospace; margin: 0 0 0.6rem; line-height: 1.45; }
+.debug-h { color: var(--accent-2); font-weight: 700; margin: 0.6rem 0 0.3rem; }
+.sl-row { display: grid; grid-template-columns: 8.5rem 1fr 3.5rem; align-items: center; gap: 0.5rem; margin: 0.25rem 0; }
+.sl-key { font-family: ui-monospace, Consolas, monospace; }
+.sl-track { height: 12px; background: var(--panel-2); border-radius: 99px; overflow: hidden; }
+.sl-fill { height: 100%; background: var(--accent); }
+.sl-val { text-align: right; font-family: ui-monospace, Consolas, monospace; }
+
+/* ------------------------------------------------------------ projector mode (P) */
+html.projector { font-size: 150%; }
+html.projector .sidebar { display: none; }
+html.projector .app-body { grid-template-columns: 1fr 22rem; }
+html.projector .tagline { display: none; }
+html.projector body { --muted: #f0d8ef; }
+html.projector .song-title { font-size: 2.6rem; }
+html.projector .cam-bubble { right: 23.5rem; }
+html.projector .debug-panel { font-size: 0.6rem; }
+html.projector .notif-root { width: 20rem; }
+
+/* Kill switch */
+body.killed .cam-bubble, body.killed .cursor-canvas { display: none !important; }
